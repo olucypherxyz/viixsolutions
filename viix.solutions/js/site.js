@@ -1,27 +1,70 @@
-/* Progressive enhancements shared by the global and regional content pages. */
+/* Menu, homepage lever and enquiry form. Pages work without this file. */
 (() => {
   "use strict";
+  document.documentElement.classList.add("js");
 
-  document.querySelectorAll(".portfolio-filters").forEach((filters) => {
-    const section = filters.closest(".service-showcase");
-    if (!section) return;
-    filters.addEventListener("click", (event) => {
-      const button = event.target.closest("button[data-filter]");
-      if (!button) return;
-      filters
-        .querySelectorAll("button")
-        .forEach((item) =>
-          item.setAttribute("aria-pressed", String(item === button)),
-        );
-      const filter = button.dataset.filter;
-      section.querySelectorAll(".portfolio-item").forEach((item) => {
-        item.hidden = filter !== "*" && !item.matches(filter);
-      });
-    });
+  // Menu
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("#site-nav");
+  const narrow = window.matchMedia("(max-width: 1120px)");
+  function setMenu(open) {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "Close" : "Menu";
+    nav.classList.toggle("is-open", open);
+  }
+  function syncMenu() {
+    toggle.hidden = !narrow.matches;
+    setMenu(false);
+  }
+  toggle.addEventListener("click", () =>
+    setMenu(toggle.getAttribute("aria-expanded") !== "true"),
+  );
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      toggle.focus();
+    }
   });
+  narrow.addEventListener("change", syncMenu);
+  syncMenu();
 
-  const ARROW_SVG =
-    '<svg class="arrow-up-right" width="0.732em" height="0.6em" fill="currentColor" viewBox="0 200 732 600" aria-hidden="true" focusable="false"><path d="M350 235H637V522zM91 714 506 292 574 360 159 782z"/></svg>';
+  // Lever: choosing an industry changes the load, and VIIX lifts it.
+  const lever = document.querySelector("[data-lever]");
+  if (lever) {
+    const captions = {
+      solutions: "The records, approvals, payments and reports that every organisation has to carry.",
+      schools: "Fees, registers, marks, reports and messages home. The work around the teaching.",
+      manufacturing: "Materials, counts, stops, quality checks and deliveries. The work around the line.",
+    };
+    const beam = lever.querySelector(".lever-beam");
+    const caption = lever.querySelector(".lever-caption");
+    const choices = lever.querySelector(".lever-choices");
+    const lift = () => {
+      beam.classList.remove("lifting");
+      beam.getBoundingClientRect(); // restart the animation
+      beam.classList.add("lifting");
+    };
+    choices.hidden = false;
+    choices.addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      choices
+        .querySelectorAll("button")
+        .forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      lever.dataset.load = button.dataset.choice;
+      caption.textContent = captions[button.dataset.choice];
+      lift();
+    });
+    lift();
+  }
+
+  // Contact page: links such as /contact?about=custom choose the subject.
+  const about = new URLSearchParams(location.search).get("about");
+  const subject = document.querySelector("#enquiry-service");
+  if (about && subject) {
+    const match = [...subject.options].find((option) => option.dataset.key === about);
+    if (match) match.selected = true;
+  }
 
   function ensureStatus(form) {
     let status = form.querySelector(".enquiry-status");
@@ -61,7 +104,7 @@
     });
   }
 
-  document.querySelectorAll("form[data-enquiry-region]").forEach((form) => {
+  document.querySelectorAll("form[data-enquiry-form]").forEach((form) => {
     let inFlight = false;
     let lastPayloadKey = "";
     let lastPayloadAt = 0;
@@ -72,7 +115,7 @@
       if (inFlight) return;
 
       const submitButton = form.querySelector('[type="submit"]');
-      const region = form.dataset.enquiryRegion || "global";
+      const region = fieldValue(form, "region") || "global";
       const payload = {
         name: fieldValue(form, "name"),
         email: fieldValue(form, "email"),
@@ -157,7 +200,4 @@
       }
     });
   });
-
-  // Expose for optional diagnostics; unused by pages.
-  window.__viixEnquiry = { arrow: ARROW_SVG };
 })();

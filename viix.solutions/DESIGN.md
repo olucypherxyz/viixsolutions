@@ -1,35 +1,29 @@
-# VIIX website design system
+# VIIX website
 
-The Convergence Field design spans all 37 static pages: the global website, Nigeria / West Africa, Southern Africa, portfolio and case studies, and the custom 404 page.
+Follows VIIX Brand Kit v1 (December 2026). Static HTML, one stylesheet, one script, one serverless function.
 
-## Maintaining the design
+## Changing a page
 
-- `css/home.css` defines brand tokens, navigation, footer, the convergence visual and homepage sections.
-- Interior pages load local Bootstrap for grid utilities, followed by `css/home.css` and `css/pages.css`. The latter defines page heroes, service grids, case studies, testimonials, team profiles and enquiry forms.
-- `js/home.js` provides the responsive navigation. `js/site.js` provides keyboard-accessible service filters and Resend-backed enquiry forms. `js/region.js` preserves the existing region preference.
-- Page content stays in its HTML file. Navigation and footer are static markup; update each regional version when changing shared links.
-- Use root-relative local URLs. This keeps links and assets correct with the host's clean URLs and disabled trailing slashes.
-- Original content, regional propositions, canonical URLs, structured data and indexing directives are retained. POSflyt and the 404 page retain their noindex directives.
-- Enquiry forms POST to `/api/contact` (Vercel serverless + Resend). API keys stay server-side. Honeypot, rate limiting and duplicate guards are enforced in `api/contact.js`. See `DEPLOYMENT_CHECKLIST.md` and `env.example`.
-- Without JavaScript, navigation and all service items remain visible; forms fall back to a normal POST to `/api/contact` if scripting is unavailable but will not show progressive status UI. Motion respects reduced-motion preferences.
-- Use the shared SVG `arrow-up-right` icon for CTA arrows. Do not rely on Unicode `→` / `↓` glyphs for navigation or buttons (Apple platforms render those inconsistently).
-- The older `_p57_*` generators produce the previous portfolio presentation. Current HTML files are the design source of truth.
+1. Edit the words or layout in `site-src/`. `layout.cjs` holds the header and footer, `home.cjs` the homepage, `work.cjs` the case studies, `pages.cjs` everything else.
+2. Run `node scripts/build.cjs`. It writes the HTML pages and `sitemap.xml`. Commit both the source and the output, because Vercel serves the output without a build step.
+3. Run `node scripts/verify-site.cjs` and `node scripts/test-contact-validation.cjs`.
 
-## Verification
+To look at the site locally: `python3 scripts/preview.py`, then open http://127.0.0.1:8765. It does not run the enquiry form's function or the redirects.
 
-Run from this directory:
+## Rules
 
-- `node scripts/verify-site.cjs` — local links, landmarks, canonicals, structured data
-- `node scripts/test-contact-validation.cjs` — enquiry validation unit checks
+- Deep ink ground, white, and one bright colour. Lime is VIIX Solutions, sky is VIIX Schools, blue is VIIX Manufacturing. `data-brand` on `<body>` sets it.
+- Bright colours are solid blocks, never thin lines or letters on white.
+- The 14 degree angle belongs to the lever. Use it for the load, not as decoration.
+- The one movement is the lift: once when the homepage opens, then only when someone chooses an industry.
+- Archivo for headings, Public Sans for text. Sentence case.
+- Say only what a product does today. VIIX Manufacturing is described as in development.
+- No stock photographs.
 
-## Capability and logo conventions
+## Enquiry form
 
-Services are presented as five capability domains, in this order: Managed IT; Media & Creative Execution; Business Systems & Automation; Web & Digital Infrastructure; Deployment & Technical Projects. The first three are the original ICT, Media and Business domains, evolved; the last two grew out of them. They use the existing components only: the homepage `capability-list` disclosures and the service page `service-item` cards (three across, two below on desktop; full-width rows with the description beside the title between 576px and 991px; stacked on phones). Do not add a parallel card grid.
+`/contact` posts to `/api/contact`, which sends through Resend. Links such as `/contact?about=custom` choose the subject. See `DEPLOYMENT_CHECKLIST.md`.
 
-The Convergence Field visual, portfolio labels, service filters and regional capability maps keep the three-domain taxonomy (ICT, Media, Business).
+## Old addresses
 
-Engagement models: scoped projects; standalone recurring services; ongoing managed services. Managed tiers are named Essential, Business, Business+, Managed and Enterprise. Public price amounts are not published on the site unless separately authorised.
-
-The capability colors follow the original logo: ICT blue, Media yellow, Business green. Web & Digital Infrastructure uses an ICT-to-Media gradient line and Deployment & Technical Projects an ICT-to-Business line. Use them as restrained indicators, not body-text colors.
-
-Use the original text logo in navigation, the full logo in footers, and the shapes logo inside the convergence visuals. Preserve the supplied colors and natural aspect ratios. Do not rebuild the wordmark with a font or stretch the artwork.
+`vercel.json` redirects every page of the previous site. The regional pages use temporary redirects so they can return.
