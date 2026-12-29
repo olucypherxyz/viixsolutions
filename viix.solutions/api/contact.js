@@ -15,6 +15,7 @@ const {
   validateEnquiry,
   buildEmailContent,
 } = require("../lib/server/contact-validation");
+const { spamCheck } = require("../lib/server/spam-check");
 
 const rateBuckets = new Map();
 const recentSubmissions = new Map();
@@ -142,6 +143,19 @@ module.exports = async function handler(req, res) {
       ok: false,
       error: validated.error,
       fields: validated.fields,
+    });
+  }
+
+  const elapsed = body.elapsedMs == null ? NaN : Number(body.elapsedMs);
+  const spam = spamCheck(validated.data, elapsed);
+  if (spam.blocked) {
+    // Reasons only. Never log what the visitor wrote.
+    console.log("[contact] blocked as advertising:", spam.score, spam.reasons.join(","));
+    return json(res, 422, {
+      ok: false,
+      error:
+        "This looks like advertising, so it was not sent. If that is wrong, take out any links and try again, or email mail@viix.solutions.",
+      fields: ["message"],
     });
   }
 

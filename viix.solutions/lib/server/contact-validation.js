@@ -139,7 +139,9 @@ function buildEmailContent(data, submittedAt) {
     <p>${escapeHtml(data.message).replace(/\n/g, "<br>")}</p>
   `.trim();
 
-  return { text, html, subject: `Website enquiry — ${regionLabel(data.region)}` };
+  const who = [data.name, data.company].filter(Boolean).join(", ").replace(/\s+/g, " ").slice(0, 90);
+  const place = data.region === "global" ? "" : ` (${regionLabel(data.region)})`;
+  return { text, html, subject: `Website enquiry: ${who}${place}` };
 }
 
 module.exports = {
