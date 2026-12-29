@@ -58,7 +58,7 @@ for (const file of pages) {
   const robots = [...html.matchAll(/<meta\b[^>]*>/g)]
     .map((m) => attributes(m[0]))
     .find((a) => a.name === "robots");
-  const noindex = ["404.html", "portfolio/posflyt.html"].includes(rel);
+  const noindex = rel === "404.html";
   check(
     noindex === !!robots?.content?.includes("noindex"),
     `${rel}: unexpected indexing directive`,

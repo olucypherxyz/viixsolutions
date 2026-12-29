@@ -18,5 +18,92 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/service",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/quote",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/feature",
+      "destination": "/services#how",
+      "permanent": true
+    },
+    {
+      "source": "/price",
+      "destination": "/services#ways",
+      "permanent": true
+    },
+    {
+      "source": "/team",
+      "destination": "/about#team",
+      "permanent": true
+    },
+    {
+      "source": "/testimonial",
+      "destination": "/#clients",
+      "permanent": false
+    },
+    {
+      "source": "/(en-ng|en-za)/service",
+      "destination": "/services",
+      "permanent": false
+    },
+    {
+      "source": "/(en-ng|en-za)/quote",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/(en-ng|en-za)/feature",
+      "destination": "/services#how",
+      "permanent": false
+    },
+    {
+      "source": "/(en-ng|en-za)/price",
+      "destination": "/services#ways",
+      "permanent": false
+    },
+    {
+      "source": "/(en-ng|en-za)/team",
+      "destination": "/about#team",
+      "permanent": false
+    },
+    {
+      "source": "/(en-ng|en-za)/testimonial",
+      "destination": "/#clients",
+      "permanent": false
+    },
+    {
+      "source": "/(en-ng|en-za)/about",
+      "destination": "/about",
+      "permanent": false
+    },
+    {
+      "source": "/(en-ng|en-za)/contact",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/(en-ng|en-za)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/#clients",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio/:slug",
+      "destination": "/#clients",
+      "permanent": false
+    }
   ]
 }

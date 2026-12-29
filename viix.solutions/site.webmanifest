@@ -1,0 +1,21 @@
+{
+  "name": "VIIX Solutions",
+  "short_name": "VIIX",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#06212C",
+  "background_color": "#06212C",
+  "icons": [
+    {
+      "src": "/img/brand/android-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/brand/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

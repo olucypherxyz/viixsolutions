@@ -35,14 +35,12 @@ Copy from `env.example`. Never commit real secrets.
 
 ## Post-deploy verification
 
-1. Submit a real enquiry from `/quote` and `/contact` (desktop + mobile).
+1. Submit a real enquiry from `/contact` (desktop + mobile).
 2. Confirm the message arrives in the recipient mailbox (not only a Resend API 200).
 3. Confirm Reply-To is the customer email.
 4. Re-test invalid input, honeypot, and rapid duplicate submissions.
 5. Confirm preview host `viixsolutions.vercel.app` remains noindex via existing `vercel.json` header.
 
-## Content / commercial notes
+## Content notes
 
-- Public NGN/ZAR price amounts were intentionally **not** published. Existing site policy and Phase 4 website map both treat pricing as conversation-first.
-- Managed tier **names** (Essential, Business, Business+, Managed, Enterprise) are shown conceptually without amounts.
-- October 2026 Drive/Notion documents (`Website_Recommendations`, Company Profile, Canonical Catalogue/Price Book v2) were not available in connected vault sources at implementation time — reconcile before any future public pricing publication.
+- Public price amounts are not published. Pricing is discussed after a demonstration or a first conversation.
