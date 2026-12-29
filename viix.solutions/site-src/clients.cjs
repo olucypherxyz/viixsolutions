@@ -5,7 +5,7 @@ const CLIENTS = [
   { name: "CDR Technical Services", industry: "Electrical engineering and construction", country: "ZA" },
   { name: "DotDot Enterprise", industry: "E-commerce", country: "ZA" },
   { name: "Sisonke Africa", industry: "EPC consulting and electrical project management", country: "ZA" },
-  { name: "PJS Food", industry: "Meat processing", country: "ZA" },
+  { name: "PJS Foods", industry: "Meat processing", country: "ZA" },
   { name: "Living Vine World Ministries", industry: "Church", country: "ZA" },
   { name: "Besek College", industry: "School", country: "ZA" },
 ];
