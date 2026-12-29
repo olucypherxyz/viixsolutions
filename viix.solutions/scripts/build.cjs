@@ -4,7 +4,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const { layout, ORIGIN } = require("../site-src/layout.cjs");
 const { schools, manufacturing, services, about, contact, notFound } = require("../site-src/pages.cjs");
-const pages = [require("../site-src/home.cjs"), schools, manufacturing, services, about, contact, notFound, ...require("../site-src/work.cjs")];
+const pages = [require("../site-src/home.cjs"), schools, manufacturing, services, about, contact, notFound];
 for (const page of pages) {
   const out = path.join(root, page.file);
   fs.mkdirSync(path.dirname(out), { recursive: true });

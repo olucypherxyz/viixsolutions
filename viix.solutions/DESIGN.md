@@ -4,7 +4,7 @@ Follows VIIX Brand Kit v1 (December 2026). Static HTML, one stylesheet, one scri
 
 ## Changing a page
 
-1. Edit the words or layout in `site-src/`. `layout.cjs` holds the header and footer, `home.cjs` the homepage, `work.cjs` the case studies, `pages.cjs` everything else.
+1. Edit the words or layout in `site-src/`. `layout.cjs` holds the header and footer, `home.cjs` the homepage, `clients.cjs` the client list, `pages.cjs` everything else.
 2. Run `node scripts/build.cjs`. It writes the HTML pages and `sitemap.xml`. Commit both the source and the output, because Vercel serves the output without a build step.
 3. Run `node scripts/verify-site.cjs` and `node scripts/test-contact-validation.cjs`.
 

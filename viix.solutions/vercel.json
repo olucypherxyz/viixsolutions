@@ -47,12 +47,7 @@
     },
     {
       "source": "/testimonial",
-      "destination": "/portfolio#words",
-      "permanent": true
-    },
-    {
-      "source": "/portfolio/(vessa|posflyt)",
-      "destination": "/portfolio",
+      "destination": "/#clients",
       "permanent": false
     },
     {
@@ -82,7 +77,7 @@
     },
     {
       "source": "/(en-ng|en-za)/testimonial",
-      "destination": "/portfolio#words",
+      "destination": "/#clients",
       "permanent": false
     },
     {
@@ -98,6 +93,16 @@
     {
       "source": "/(en-ng|en-za)",
       "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/#clients",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio/:slug",
+      "destination": "/#clients",
       "permanent": false
     }
   ]

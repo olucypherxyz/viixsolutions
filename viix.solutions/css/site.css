@@ -1,6 +1,7 @@
 /* VIIX Solutions website. Tokens follow VIIX Brand Kit v1 (13_Digital_Design_System). */
 @font-face{font-family:"Archivo";font-weight:600;font-display:swap;src:url(/fonts/Archivo-SemiBold.woff2) format("woff2")}
 @font-face{font-family:"Archivo";font-weight:700;font-display:swap;src:url(/fonts/Archivo-Bold.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:900;font-display:swap;src:url(/fonts/Archivo-Black.woff2) format("woff2")}
 @font-face{font-family:"Public Sans";font-weight:400;font-display:swap;src:url(/fonts/PublicSans-Regular.woff2) format("woff2")}
 @font-face{font-family:"Public Sans";font-weight:500;font-display:swap;src:url(/fonts/PublicSans-Medium.woff2) format("woff2")}
 @font-face{font-family:"Public Sans";font-weight:600;font-display:swap;src:url(/fonts/PublicSans-SemiBold.woff2) format("woff2")}
@@ -188,26 +189,14 @@ caption{caption-side:bottom;text-align:left;color:var(--quiet);font-size:15px;pa
 .team img{width:100%;aspect-ratio:8/9;object-fit:cover;background:var(--pale);margin-bottom:18px}
 .team p{color:var(--quiet);max-width:22em}
 
-/* Work */
-.work-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:5vw;align-items:center}
-.quote blockquote{font:600 clamp(23px,2.2vw,32px)/1.27 var(--head);letter-spacing:-.018em}
-.quote figcaption{display:grid;gap:2px;margin-top:24px}
-.quote figcaption a,.quote figcaption span{color:var(--quiet);justify-self:start}
-.quote-large blockquote{font-size:clamp(26px,3vw,42px);line-height:1.2;max-width:25em}
-.quotes{display:grid;grid-template-columns:1fr 1fr;gap:52px 6vw}
-.quotes blockquote{font-size:clamp(20px,1.6vw,23px);line-height:1.4}
-.work-card{text-decoration:none;display:block}
-.work-card img,.work-panel{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top;margin-bottom:18px}
-.work-card h2,.work-card h3{font-size:25px;margin-bottom:4px}
-.work-card>span:last-child{color:var(--quiet)}
-.work-card:hover h2,.work-card:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-.work-panel{background:var(--ink);color:var(--white);display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:30px;font:600 clamp(20px,1.9vw,27px)/1.25 var(--head);letter-spacing:-.018em}
-.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 26px}
-.case-image{background:linear-gradient(var(--ink) 50%,var(--white) 50%);padding:0 var(--gutter)}
-.case-image img{width:100%;max-height:640px;object-fit:cover;object-position:top}
-.plain-list{width:100%}
-.plain-list li{padding:14px 0;border-top:1px solid #B9C7CC;font-weight:500}
-.case-next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding-block:32px;border-top:1px solid var(--line)}
+/* Clients: text logos until the real ones arrive. Rows of four, with a first row of three when there are seven. */
+.clients{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-top:2px solid var(--ink)}
+.clients li{grid-column:span 3;display:flex;flex-direction:column;gap:10px;min-height:232px;padding:28px 24px 24px 0;border-bottom:1px solid var(--line)}
+@media (min-width:861px){.clients li:first-child:nth-last-child(7),.clients li:nth-child(2):nth-last-child(6),.clients li:nth-child(3):nth-last-child(5){grid-column:span 4}}
+.client-name{font-weight:900;font-size:clamp(24px,2.2vw,32px);line-height:1;letter-spacing:-.04em}
+.client-logo{height:56px;width:auto;object-fit:contain;object-position:left;align-self:flex-start}
+.clients p{color:var(--quiet);font-size:16px;line-height:1.4;max-width:17em}
+.clients abbr{margin-top:auto;font-weight:600;font-size:15px;text-decoration:none}
 
 /* Contact */
 .contact-band{background:var(--accent);display:grid;grid-template-columns:1.5fr 1fr;gap:28px 6vw;align-items:end}
@@ -251,7 +240,7 @@ caption{caption-side:bottom;text-align:left;color:var(--quiet);font-size:15px;pa
   .js .site-header nav .button{margin:12px 0 6px}
 }
 @media (max-width:860px){
-  .hero,.page-hero-art,.split,.section-heading,.product-grid,.work-grid,.contact-band,.contact-grid,.vision,.quotes{grid-template-columns:minmax(0,1fr)}
+  .hero,.page-hero-art,.split,.section-heading,.product-grid,.contact-band,.contact-grid,.vision{grid-template-columns:minmax(0,1fr)}
   .section-heading>.text-link{justify-self:start}
   .hero-copy{padding-bottom:20px}
   .hero-lever{margin-left:calc(var(--gutter)*-1);padding-top:0}
@@ -262,6 +251,9 @@ caption{caption-side:bottom;text-align:left;color:var(--quiet);font-size:15px;pa
   .page-hero-image{width:min(100%,480px)}
   .features,.principles-light,.steps{grid-template-columns:1fr 1fr}
   .product-card{min-height:330px}
+  .clients{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clients li{grid-column:span 1;min-height:196px}
+  .clients li:last-child:nth-child(odd){grid-column:1/-1;min-height:0}
   .footer-columns{grid-template-columns:1fr 1fr}
   .ledger thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .ledger,.ledger tbody,.ledger tr,.ledger td,.ledger tbody th,.ledger caption{display:block}
@@ -276,11 +268,13 @@ caption{caption-side:bottom;text-align:left;color:var(--quiet);font-size:15px;pa
   body{font-size:16px}
   .hero-intro{font-size:18px}
   .brand img{width:180px}
-  .features,.principles,.principles-light,.steps,.team,.case-grid,.field-row{grid-template-columns:minmax(0,1fr)}
+  .features,.principles,.principles-light,.steps,.team,.field-row{grid-template-columns:minmax(0,1fr)}
   .steps{gap:30px}
   .steps li{display:grid;grid-template-columns:70px 1fr}
   .steps li::before{grid-row:span 2;margin-bottom:0}
   .roles>div{grid-template-columns:1fr}
+  .client-name{font-size:21px}
+  .clients li{padding-right:14px}
   .lever-choices button{padding-inline:11px;font-size:15px}
   .product-logo{height:auto;width:min(100%,250px)}
   .ledger td{grid-template-columns:8.6em 1fr}

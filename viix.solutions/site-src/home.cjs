@@ -1,4 +1,5 @@
 const { icon, logo, contactBand } = require("./layout.cjs");
+const { clientWall } = require("./clients.cjs");
 
 const lever = `<svg class="lever" viewBox="-86 -92 146 130" aria-hidden="true" focusable="false">
   <path class="lever-fixed" d="M-20 38L34 38L20 -8L7.285 -8L-7.091 -4.416Z"/>
@@ -103,18 +104,9 @@ module.exports = {
   </div>
 </section>
 
-<section class="section">
-  <div class="section-heading"><h2>Work we have delivered</h2><a class="text-link" href="/portfolio">See all our work</a></div>
-  <div class="work-grid">
-    <figure class="quote">
-      <blockquote><p>They were professional, communicated well and offered several options to address our needs.</p></blockquote>
-      <figcaption><strong>Ebraheem Abdoola</strong><a href="/portfolio/sunshine-macaroni">Sunshine Macaroni, a food manufacturer in Johannesburg</a></figcaption>
-    </figure>
-    <a class="work-card" href="/portfolio/cdr-technical">
-      <img src="/img/portfolio/cdr-technical.jpg" alt="The CDR Technical website, showing its construction services" width="900" height="600" loading="lazy">
-      <h3>CDR Technical</h3><span>A brand and website, from design to launch</span>
-    </a>
-  </div>
+<section class="section" id="clients">
+  <div class="section-heading"><h2>Clients we have served</h2></div>
+  ${clientWall()}
 </section>
 ${contactBand("Give your people greater leverage.", "Tell us how your organisation works today and where it gets heavy. We will show you what we have, or talk through what it would take to build.", "Talk to our team")}
 `,
