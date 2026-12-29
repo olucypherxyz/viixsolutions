@@ -72,6 +72,8 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonica
 <link rel="preload" href="/fonts/Archivo-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <script defer src="/js/site.js"></script>
+<script defer src="/js/assistant-answers.js"></script>
+<script defer src="/js/assistant.js"></script>
 </head>
 <body data-brand="${page.brand || "solutions"}">
 <a class="skip-link" href="#main-content">Skip to content</a>

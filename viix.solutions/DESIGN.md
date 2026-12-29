@@ -24,6 +24,12 @@ To look at the site locally: `python3 scripts/preview.py`, then open http://127.
 
 `/contact` posts to `/api/contact`, which sends through Resend. Links such as `/contact?about=custom` choose the subject. See `DEPLOYMENT_CHECKLIST.md`.
 
+## VIIX, the website assistant
+
+- `js/assistant-answers.js` holds every answer. `js/assistant.js` is the panel. There is no AI, server or stored conversation behind it.
+- The answers file is public, so its rule is simple: if you would not print it in a brochure, leave it out.
+- After changing an answer, run `node scripts/test-assistant.cjs`. It checks sample questions, links and a list of internal names.
+
 ## Old addresses
 
 `vercel.json` redirects every page of the previous site. The regional pages use temporary redirects so they can return.
