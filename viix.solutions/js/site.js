@@ -105,6 +105,7 @@
   }
 
   document.querySelectorAll("form[data-enquiry-form]").forEach((form) => {
+    const openedAt = Date.now();
     let inFlight = false;
     let lastPayloadKey = "";
     let lastPayloadAt = 0;
@@ -125,6 +126,7 @@
         message: fieldValue(form, "message"),
         website: fieldValue(form, "website"),
         region,
+        elapsedMs: Date.now() - openedAt,
         submissionId:
           (typeof crypto !== "undefined" && crypto.randomUUID
             ? crypto.randomUUID()

@@ -22,7 +22,7 @@ To look at the site locally: `python3 scripts/preview.py`, then open http://127.
 
 ## Enquiry form
 
-`/contact` posts to `/api/contact`, which sends through Resend. Links such as `/contact?about=custom` choose the subject. See `DEPLOYMENT_CHECKLIST.md`.
+`/contact` posts to `/api/contact`, which sends through Resend. Links such as `/contact?about=custom` choose the subject. `lib/server/spam-check.js` stops advertising and tells the sender so; after changing it, run `node scripts/test-spam-check.cjs`. See `DEPLOYMENT_CHECKLIST.md`.
 
 ## VIIX, the website assistant
 

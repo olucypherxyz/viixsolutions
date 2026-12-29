@@ -153,6 +153,13 @@ console.log("\nAll contact validation tests passed.");
   assert.match(sent.init.body.subject, /Southern Africa/);
   pass("sends through Resend with reply-to and region subject");
 
+  assert.match(sent.init.body.subject, /Ada Lovelace/);
+  sent = null;
+  r = await call({ ...enquiry, submissionId: "t4", company: "google" });
+  assert.strictEqual(r.status, 422);
+  assert.strictEqual(sent, null);
+  pass("stops advertising without sending it");
+
   r = await call({ ...enquiry, submissionId: "t2" });
   assert.strictEqual(r.status, 409);
   pass("rejects duplicate submission");
