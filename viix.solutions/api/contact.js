@@ -137,6 +137,9 @@ module.exports = async function handler(req, res) {
     }
   }
 
+  const demo = body?.service === "A demonstration of VIIX Schools" ? "Schools" :
+    body?.service === "A demonstration of VIIX Manufacturing" ? "Manufacturing" : null;
+  if (demo && !body.message) body.message = body.service;
   const validated = validateEnquiry(body || {});
   if (!validated.ok) {
     return json(res, validated.status, {
@@ -172,6 +175,15 @@ module.exports = async function handler(req, res) {
   const from = process.env.CONTACT_FROM_EMAIL;
 
   try {
+    if (demo) {
+      const host = demo === 'Schools' ? 'demo-schools' : 'demo-manufacture';
+      const {email,name,company,region}=validated.data;
+      const invite=await fetch('https://'+host+'.viix.solutions/issue',{
+        method:'POST',redirect:'error',headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.VIIX_VERIFY_RELAY},
+        body:JSON.stringify({email,name,company,region,product:demo})
+      });
+      if(invite.status!==204)return json(res,invite.status===429?429:503,{ok:false,error:'We could not send a demo link. Please try again later.'});
+    }
     const result = await sendViaResend({
       to,
       from,
@@ -179,11 +191,11 @@ module.exports = async function handler(req, res) {
       subject: content.subject,
       text: content.text,
       html: content.html,
-    });
+    }).catch(error=>{if(!demo)throw error;console.error("[contact] demo notification failed");return {};});
 
     return json(res, 200, {
       ok: true,
-      message: "Thank you. Your enquiry has been sent.",
+      message: demo ? "Check your email for your private VIIX "+demo+" link. Open it within 24 hours and choose a role." : "Thank you. Your enquiry has been sent.",
       id: result.id || null,
     });
   } catch (error) {

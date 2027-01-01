@@ -66,6 +66,17 @@
     if (match) match.selected = true;
   }
 
+  function syncDemo() {
+    if (!subject) return;
+    const demo = ['A demonstration of VIIX Schools','A demonstration of VIIX Manufacturing'].includes(subject.value);
+    const field = document.querySelector('#enquiry-message');
+    field.required = !demo;
+    field.closest('.field').hidden = demo;
+    field.disabled = demo;
+    subject.form.querySelector('[type="submit"]').textContent = demo ? 'Request a demonstration' : 'Send enquiry';
+  }
+  subject?.addEventListener('change',syncDemo);
+  syncDemo();
   function ensureStatus(form) {
     let status = form.querySelector(".enquiry-status");
     if (!status) {
@@ -123,7 +134,7 @@
         phone: fieldValue(form, "phone"),
         company: fieldValue(form, "company"),
         service: fieldValue(form, "service"),
-        message: fieldValue(form, "message"),
+        message: subject?.form?.querySelector("#enquiry-message")?.disabled ? "" : fieldValue(form, "message"),
         website: fieldValue(form, "website"),
         region,
         elapsedMs: Date.now() - openedAt,
@@ -139,7 +150,7 @@
         return;
       }
 
-      const payloadKey = `${payload.email}|${payload.message}|${payload.region}`;
+      const payloadKey = `${payload.email}|${payload.service}|${payload.message}|${payload.region}`;
       if (
         payloadKey === lastPayloadKey &&
         Date.now() - lastPayloadAt < 60_000
@@ -181,7 +192,7 @@
 
         lastPayloadKey = payloadKey;
         lastPayloadAt = Date.now();
-        form.reset();
+        form.reset(); syncDemo();
         setStatus(
           form,
           "success",
