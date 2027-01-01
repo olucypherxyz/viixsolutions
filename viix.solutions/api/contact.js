@@ -189,13 +189,13 @@ module.exports = async function handler(req, res) {
       from,
       replyTo: validated.data.email,
       subject: content.subject,
-      text: content.text,
-      html: content.html,
+      text: content.text + (demo ? "\n\nVIIX account: registered or already present. Access link submitted for delivery to " + validated.data.email + ". Check VIIX Control for activation." : ""),
+      html: content.html + (demo ? "<p><strong>VIIX account registered or already present.</strong> Access link submitted for delivery. Check VIIX Control for activation.</p>" : ""),
     }).catch(error=>{if(!demo)throw error;console.error("[contact] demo notification failed");return {};});
 
     return json(res, 200, {
       ok: true,
-      message: demo ? "Check your email for your private VIIX "+demo+" link. Open it within 24 hours and choose a role." : "Thank you. Your enquiry has been sent.",
+      message: demo ? "Your VIIX account is ready. We sent a private link to "+validated.data.email+". Look for “Explore VIIX "+demo+"” from enquiries@viix.solutions. Check Promotions and Spam. Open the link within 24 hours to choose a role." : "Thank you. Your enquiry has been sent.",
       id: result.id || null,
     });
   } catch (error) {
