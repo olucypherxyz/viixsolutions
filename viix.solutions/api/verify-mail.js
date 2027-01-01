@@ -14,6 +14,6 @@ module.exports=async function(req,res){
   const link='https://demo-'+(product==='Schools'?'schools':'manufacture')+'.viix.solutions/welcome#'+token;
   const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{
     Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'
-  },body:JSON.stringify({from,to:[email],...(demo?{subject:'Explore VIIX '+product,text:'Open your VIIX '+product+' demonstration and choose a role:\\n\\n'+link+'\\n\\nThis private link works once within 24 hours. Do not forward it. Ignore this email if you did not expect it.'}:{subject:service+' sign-in code',text:'Your '+service+' code is '+code+'. It expires in ten minutes. Enter it only on the VIIX page where you requested it. Never share it. If you did not request this, ignore this email.'})})});
+  },body:JSON.stringify({from,to:[email],...(demo?{subject:'Explore VIIX '+product,text:'Open your VIIX '+product+' demonstration and choose a role:\n\n'+link+'\n\nThis private link works once within 24 hours. Do not forward it. Ignore this email if you did not expect it.'}:{subject:service+' sign-in code',text:'Your '+service+' code is '+code+'. It expires in ten minutes. Enter it only on the VIIX page where you requested it. Never share it. If you did not request this, ignore this email.'})})});
   res.status(r.ok?204:502).end();
 };
