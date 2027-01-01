@@ -24,7 +24,7 @@ module.exports = {
     <h1 id="hero-title">Software built around how your industry works.</h1>
     <p class="hero-intro">Every industry has its own words, routines and pressures. We build software for one industry at a time, so it fits the way your people already work.</p>
     <div class="actions">
-      <a class="button" href="/contact?about=schools-demo">Book a demonstration</a>
+      <a class="button" href="/contact?about=schools-demo">Request a demonstration</a>
       <a class="text-link" href="/schools">See VIIX Schools</a>
     </div>
   </div>

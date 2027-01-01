@@ -82,7 +82,7 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonica
   <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
   <nav id="site-nav" aria-label="Main">
     ${NAV.map(([h, t]) => `<a href="${h}"${current(h) ? ' aria-current="page"' : ""}>${t}</a>`).join("\n    ")}
-    <a class="button button-small" href="/contact?about=schools-demo">Book a demonstration</a>
+    <a class="button button-small" href="/contact?about=${page.file === "manufacturing.html" ? "manufacturing-interest" : "schools-demo"}">Request a demonstration</a>
   </nav>
 </header>
 <main id="main-content">

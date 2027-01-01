@@ -26,9 +26,9 @@ const schools = {
   crumbs: [["/schools", "VIIX Schools"]],
   title: "VIIX Schools | One connected system for your entire school",
   description:
-    "VIIX Schools brings administration, academics, fees, staff, students and parents together in one system designed around the everyday running of a school. Book a demonstration.",
+    "VIIX Schools brings administration, academics, fees, staff, students and parents together in one system designed around the everyday running of a school. Request a demonstration.",
   body: `
-${hero([["/schools", "VIIX Schools"]], "More time to teach.", "One connected system for your entire school: administration, academics, fees, staff, students and parents in one place.", '<a class="button" href="/contact?about=schools-demo">Book a demonstration</a><a class="text-link" href="#inside">See what is inside</a>', "viix_classroom_schools")}
+${hero([["/schools", "VIIX Schools"]], "More time to teach.", "One connected system for your entire school: administration, academics, fees, staff, students and parents in one place.", '<a class="button" href="/contact?about=schools-demo">Request a demonstration</a><a class="text-link" href="#inside">See what is inside</a>', "viix_classroom_schools")}
 <section class="section split">
   <h2>We begin with the school day.</h2>
   <div class="split-body">
@@ -83,7 +83,7 @@ ${hero([["/schools", "VIIX Schools"]], "More time to teach.", "One connected sys
     <details><summary><h3>We already have software. Can we keep some of it?</h3></summary><div><p>Often, yes. Tell us what you use and we will say plainly whether it can be connected. See <a href="/services#integration">systems integration</a>.</p></div></details>
   </div>
 </section>
-${contactBand("See it with your own team.", "Bring your head, your bursar and a teacher. We will walk through a school week and take your questions.", "Book a demonstration", "schools-demo")}`,
+${contactBand("See it with your own team.", "Bring your head, your bursar and a teacher. We will walk through a school week and take your questions.", "Request a demonstration", "schools-demo")}`,
 };
 
 const manufacturing = {
@@ -93,9 +93,9 @@ const manufacturing = {
   crumbs: [["/manufacturing", "VIIX Manufacturing"]],
   title: "VIIX Manufacturing | Greater visibility across the production floor",
   description:
-    "VIIX Manufacturing is in development: software to coordinate materials, production, quality, resources and delivery. Register your interest and help shape it.",
+    "VIIX Manufacturing is in development: software to coordinate materials, production, quality, resources and delivery. Request a demonstration and help shape it.",
   body: `
-${hero([["/manufacturing", "VIIX Manufacturing"]], "Know what the line is doing.", "VIIX Manufacturing is in development. It will bring materials, production, quality, resources and delivery into one view of the factory.", '<a class="button" href="/contact?about=manufacturing-interest">Register your interest</a>', "viix_line_manufacturing")}
+${hero([["/manufacturing", "VIIX Manufacturing"]], "Know what the line is doing.", "VIIX Manufacturing is in development. It will bring materials, production, quality, resources and delivery into one view of the factory.", '<a class="button" href="/contact?about=manufacturing-interest">Request a demonstration</a>', "viix_line_manufacturing")}
 <section class="section split">
   <h2>We begin on the factory floor.</h2>
   <div class="split-body">
@@ -121,7 +121,7 @@ ${hero([["/manufacturing", "VIIX Manufacturing"]], "Know what the line is doing.
     <p>If you run a plant, a line or a store, show us how a shift really goes. We will keep you informed as VIIX Manufacturing takes shape. If you need something sooner, we can talk about <a href="/services#custom">custom software</a>.</p>
   </div>
 </section>
-${contactBand("Show us your factory floor.", "Tell us what you make and where the day gets heavy.", "Register your interest", "manufacturing-interest")}`,
+${contactBand("Show us your factory floor.", "Tell us what you make and where the day gets heavy.", "Request a demonstration", "manufacturing-interest")}`,
 };
 
 const service = (id, h, lead, p, list) => `
@@ -163,7 +163,7 @@ ${service("support", "Implementation and support", "New software only helps if p
       <tr><th scope="row">What you get</th><td>One of our industry products, with improvements and support</td><td>Our software under terms arranged for your organisation</td><td>An application or system made for you</td></tr>
       <tr><th scope="row">Suits</th><td>Teams that want to start soon with little to manage</td><td>Organisations with their own infrastructure or deployment rules</td><td>Work that no existing product covers</td></tr>
       <tr><th scope="row">How you pay</th><td>A recurring fee</td><td>As agreed in the licence</td><td>As agreed for the project</td></tr>
-      <tr><th scope="row">First step</th><td><a href="/contact?about=schools-demo">Book a demonstration</a></td><td><a href="/contact?about=licence">Ask about licensing</a></td><td><a href="/contact?about=custom">Discuss your project</a></td></tr>
+      <tr><th scope="row">First step</th><td><a href="/contact?about=schools-demo">Request a demonstration</a></td><td><a href="/contact?about=licence">Ask about licensing</a></td><td><a href="/contact?about=custom">Discuss your project</a></td></tr>
     </tbody>
   </table></div>
 </section>
@@ -219,7 +219,7 @@ ${contactBand("Let's build a better way to work.", "Whether you want software fo
 
 const OPTIONS = [
   ["schools-demo", "A demonstration of VIIX Schools"],
-  ["manufacturing-interest", "Interest in VIIX Manufacturing"],
+  ["manufacturing-interest", "A demonstration of VIIX Manufacturing"],
   ["custom", "Custom software, automation or integration"],
   ["licence", "Licensing"],
   ["support", "Support for an existing service"],
@@ -230,11 +230,11 @@ const contact = {
   file: "contact.html",
   path: "/contact",
   crumbs: [["/contact", "Contact"]],
-  title: "Contact VIIX Solutions | Book a demonstration or discuss a project",
+  title: "Contact VIIX Solutions | Request a demonstration or discuss a project",
   description:
-    "Book a VIIX Schools demonstration, register interest in VIIX Manufacturing or discuss a custom project. Reach us in South Africa and Nigeria by phone or email.",
+    "Request a demonstration of VIIX Schools or VIIX Manufacturing or discuss a custom project. Reach us in South Africa and Nigeria by phone or email.",
   body: `
-${hero([["/contact", "Contact"]], "Talk to our team.", "Book a demonstration, register your interest or tell us about a project.", "")}
+${hero([["/contact", "Contact"]], "Talk to our team.", "Explore Schools or Manufacturing, or tell us about a project.", "")}
 <section class="section contact-grid">
   <form action="/api/contact" method="post" id="enquiry" class="enquiry-form" data-enquiry-form>
     <div class="enquiry-honeypot" aria-hidden="true"><label for="enquiry-website">Website</label><input id="enquiry-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -253,7 +253,7 @@ ${hero([["/contact", "Contact"]], "Talk to our team.", "Book a demonstration, re
     <div class="field"><label for="enquiry-message">Your message</label><textarea id="enquiry-message" name="message" rows="5" minlength="10" required aria-describedby="message-hint"></textarea><span class="hint" id="message-hint">Tell us how the work is done today and what you would like to change.</span></div>
     <button class="button button-ink" type="submit">Send enquiry</button>
     <div class="enquiry-status" role="status" aria-live="polite" hidden></div>
-    <p class="hint">We use these details to reply to you.</p>
+    <p class="hint">Demo requests create a VIIX account and send a private access link. Other enquiries do not create an account.</p>
   </form>
   <aside class="contact-details" aria-label="Other ways to reach us">
     <div>${icon("mail", 32)}<h2>Email</h2><a href="mailto:mail@viix.solutions">mail@viix.solutions</a></div>
