@@ -21,7 +21,7 @@ const rateBuckets = new Map();
 const recentSubmissions = new Map();
 
 function clientIp(req) {
-  const forwarded = req.headers["x-forwarded-for"];
+  const forwarded = req.headers["x-vercel-forwarded-for"] || req.headers["x-forwarded-for"];
   if (typeof forwarded === "string" && forwarded.length) {
     return forwarded.split(",")[0].trim();
   }
@@ -39,7 +39,7 @@ function pruneMap(map, maxAgeMs) {
 function checkRateLimit(ip) {
   const limit = Number(process.env.CONTACT_RATE_LIMIT || 5);
   const windowMs = Number(process.env.CONTACT_RATE_WINDOW_MS || 15 * 60 * 1000);
-  pruneMap(rateBuckets, windowMs);
+  if(rateBuckets.size>=4096){pruneMap(rateBuckets, windowMs);if(rateBuckets.size>=4096&&!rateBuckets.has(ip))return false;}
   const entry = rateBuckets.get(ip) || { count: 0, ts: Date.now() };
   if (Date.now() - entry.ts > windowMs) {
     entry.count = 0;
@@ -175,14 +175,16 @@ module.exports = async function handler(req, res) {
   const from = process.env.CONTACT_FROM_EMAIL;
 
   try {
-    if (demo) {
-      const host = demo === 'Schools' ? 'demo-schools' : 'demo-manufacture';
+    {
+      const host = demo === 'Manufacturing' ? 'demo-manufacture' : 'demo-schools';
       const {email,name,company,region}=validated.data;
+      let device=(req.headers.cookie||'').match(/(?:^|; *)__Secure-viix_device=([a-f0-9]{64})(?:;|$)/)?.[1];
+      if(!device){ device=require('node:crypto').randomBytes(32).toString('hex');res.setHeader('Set-Cookie','__Secure-viix_device='+device+'; Domain=viix.solutions; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=2592000'); }
       const invite=await fetch('https://'+host+'.viix.solutions/issue',{
         method:'POST',redirect:'error',headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.VIIX_VERIFY_RELAY},
-        body:JSON.stringify({email,name,company,region,product:demo})
+        body:JSON.stringify({email,name,company,region,product:demo||'Contact',contact:!demo,ip:clientIp(req),device})
       });
-      if(invite.status!==204)return json(res,invite.status===429?429:503,{ok:false,error:'We could not send a demo link. Please try again later.'});
+      if(invite.status!==204)return json(res,invite.status===429?429:503,{ok:false,error:'We could not accept this request. Please try again later.'});
     }
     const result = await sendViaResend({
       to,
@@ -195,7 +197,7 @@ module.exports = async function handler(req, res) {
 
     return json(res, 200, {
       ok: true,
-      message: demo ? "Your VIIX account is ready. We sent a private link to "+validated.data.email+". Look for “Explore VIIX "+demo+"” from enquiries@viix.solutions. Check Promotions and Spam. Open the demo, verify this email address and accept the terms to choose any role." : "Thank you. Your enquiry has been sent.",
+      message: demo ? "Your VIIX account is ready. We sent sign-in instructions to "+validated.data.email+". Look for “Explore VIIX "+demo+"” from enquiries@viix.solutions. Check Promotions and Spam. Open the demo, verify this email address and accept the terms to choose any role." : "Thank you. Your enquiry has been sent.",
       id: result.id || null,
     });
   } catch (error) {
