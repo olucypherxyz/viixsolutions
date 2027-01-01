@@ -195,7 +195,7 @@ module.exports = async function handler(req, res) {
 
     return json(res, 200, {
       ok: true,
-      message: demo ? "Your VIIX account is ready. We sent a private link to "+validated.data.email+". Look for “Explore VIIX "+demo+"” from enquiries@viix.solutions. Check Promotions and Spam. Open the link within 24 hours to choose a role." : "Thank you. Your enquiry has been sent.",
+      message: demo ? "Your VIIX account is ready. We sent a private link to "+validated.data.email+". Look for “Explore VIIX "+demo+"” from enquiries@viix.solutions. Check Promotions and Spam. Open the demo, verify this email address and accept the terms to choose any role." : "Thank you. Your enquiry has been sent.",
       id: result.id || null,
     });
   } catch (error) {
